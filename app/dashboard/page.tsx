@@ -2,35 +2,10 @@
 
 import ProgressChart from "@/components/progressCharts";
 import TaskCardsOnly from "../task/components/taskCardsOnly";
-import CurrentTimeSlot from "../planner/components/currentTimeSlot";
 import HabitWeeklyChart from "./HabitWeeklyChart";
 import { HabitProvider } from "../habits/habitContext";
-import { Project } from "../project/components/projectCard";
-import ProjectPanel from "../project/components/projectPanel";
 
 export default function DashboardPage() {
-  // Example projects - replace with real data or pass from props/context
-  const exampleProjects: Project[] = [
-    {
-      id: 1,
-      title: "Landing page revamp",
-      progressPercent: 42,
-      endDate: "2025-12-05",
-    },
-    {
-      id: 2,
-      title: "Onboarding flow",
-      progressPercent: 78,
-      endDate: "2025-11-30",
-    },
-    {
-      id: 3,
-      title: "Metrics dashboard",
-      progressPercent: 20,
-      endDate: "2026-01-15",
-    },
-  ];
-
   return (
     <HabitProvider>
       <section className="min-h-[95vh] sm:h-[98vh] flex flex-col space-y-4 sm:space-y-6 p-4 sm:p-6 overflow-hidden">
@@ -62,12 +37,7 @@ export default function DashboardPage() {
           {/* RIGHT column (full width below on small, ~30% on md+) */}
           <div className="flex flex-col w-full md:w-[30%] gap-4 overflow-hidden">
             {/* Top: Timeline - on small screens give a fixed height, on md behave as 60% of column */}
-            <div className="bg-white rounded-xl shadow-sm p-3 sm:p-4 overflow-auto h-48 md:flex-[0_0_60%] md:h-auto">
-              <CurrentTimeSlot />
-            </div>
-
-            {/* Bottom: Habit chart - fixed height on small, 40% on md */}
-            <div className="bg-white rounded-xl shadow-sm p-3 sm:p-4 overflow-auto h-40 md:flex-[0_0_40%] md:h-auto">
+            <div className="bg-white rounded-xl shadow-sm p-3 sm:p-4 overflow-auto h-48 md:flex-[0_0_100%] md:h-auto">
               <h2 className="text-base sm:text-lg font-semibold mb-2">
                 Habits
               </h2>

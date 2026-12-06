@@ -7,7 +7,6 @@ import "aos/dist/aos.css";
 
 import {
   ClipboardDocumentListIcon,
-  CalendarIcon,
   ChartBarIcon,
   BanknotesIcon,
   ArrowRightIcon,
@@ -31,17 +30,6 @@ export default function Home() {
       iconColor: "text-blue-500",
       href: "/task",
       screenshot: "/assets/task.png",
-    },
-    {
-      title: "Daily Planner",
-      subtitle: "Plan with Precision",
-      description:
-        "Schedule your day with time-blocked slots and smart suggestions. Sync tasks and events, get real-time updates, and enjoy a clutter-free design that helps you focus on what matters most. Ideal for busy professionals and students alike.",
-      icon: <CalendarIcon className="w-8 h-8" />,
-      color: "from-purple-200 to-purple-300",
-      iconColor: "text-purple-500",
-      href: "/planner",
-      screenshot: "/assets/planner.png",
     },
     {
       title: "Habit Tracker",

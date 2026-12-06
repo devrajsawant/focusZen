@@ -20,9 +20,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <link rel="icon" sizes="192x192" href="/FocusZenLogo2.png" />
         <link rel="icon" sizes="512x512" href="/FocusZenLogo2.png" />
       </head>
-      <body className="flex min-h-screen bg-[#FAF4E4]">
+      <body>
         <Sidebar />
-        <main className="flex-1 mb-20 mt-20 md:mb-0 md:mt-0 bg-[#FAF4E4]">
+        <main>
           {children}
         </main>
       </body>
