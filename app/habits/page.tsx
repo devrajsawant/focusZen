@@ -1,70 +1,26 @@
 "use client";
+
 import React, { useState } from "react";
-import { HabitProvider } from "./habitContext";
+import { Check, Pencil, X } from "lucide-react";
+import { HabitProvider, useHabits } from "./habitContext";
 import HabitManager from "./components/HabitManager";
 import WeeklyTable from "./components/WeeklyTable";
 import MonthlyCalendar from "./components/MonthlyCalendar";
-import Modal from "./components/Modal";
 
-const HabitTrackerPage: React.FC = () => {
+function HabitsContent() {
   const [isHabitManagerOpen, setHabitManagerOpen] = useState(false);
-  const [isMonthlyOpen, setMonthlyOpen] = useState(false);
+  const { habits, weeklyProgress } = useHabits();
+  const today = new Date().toISOString().split("T")[0];
+  const completedToday = habits.filter((habit) => weeklyProgress[habit.id]?.[today]).length;
 
-  return (
-    <HabitProvider>
-      <div className="min-h-screen py-2 mt-0">
-        <div className="max-w-7xl mx-auto space-y-6">
-          {/* Header */}
-          <div className="text-center mb-8">
-            <h1 className="text-3xl font-bold text-gray-800 mb-2">
-              Habit Tracker
-            </h1>
-            <p className="text-gray-600">
-              Track your daily habits and build better routines
-            </p>
-          </div>
+  return <div className="habit-page"><div className="habit-shell">
+    <header className="habit-header"><div><div className="eyebrow">Gentle consistency</div><h1>Build days that feel good.</h1><p>A little progress, repeated often.</p></div><button className="habit-manage-button" onClick={() => setHabitManagerOpen(true)} aria-label="Edit habits"><Pencil size={17} /><span>Edit habits</span></button></header>
+    <div className="habit-summary"><div className="habit-summary-icon"><Check size={17} /></div><div><strong>{completedToday} of {habits.length} habits checked today</strong><span>{habits.length ? "Keep your rhythm going." : "Add a habit to start your rhythm."}</span></div></div>
+    <WeeklyTable />
+    <MonthlyCalendar />
+  </div>
+  {isHabitManagerOpen && <div className="habit-modal-backdrop" onClick={() => setHabitManagerOpen(false)}><div className="habit-modal" onClick={(event) => event.stopPropagation()}><div className="habit-modal-heading"><div><span className="eyebrow">Your routine</span><h2>Manage habits</h2></div><button onClick={() => setHabitManagerOpen(false)} aria-label="Close"><X size={20} /></button></div><HabitManager /></div></div>}
+  </div>;
+}
 
-          {/* Controls: open modals */}
-          <div className="flex flex-wrap gap-3 justify-center">
-            <button
-              onClick={() => setHabitManagerOpen(true)}
-              className="px-4 py-2 bg-indigo-600 text-white rounded-md shadow-sm hover:bg-indigo-700"
-            >
-              Manage Habits
-            </button>
-
-            <button
-              onClick={() => setMonthlyOpen(true)}
-              className="px-4 py-2 bg-gray-200 text-gray-800 rounded-md shadow-sm hover:bg-gray-300"
-            >
-              Open Monthly Calendar
-            </button>
-          </div>
-
-          {/* Weekly Progress Table (always visible) */}
-          <WeeklyTable />
-
-          {/* Modals */}
-          <Modal
-            isOpen={isHabitManagerOpen}
-            onClose={() => setHabitManagerOpen(false)}
-            title="Habit Manager"
-          >
-            {/* Optionally you can lazy-load or keep it as is */}
-            <HabitManager />
-          </Modal>
-
-          <Modal
-            isOpen={isMonthlyOpen}
-            onClose={() => setMonthlyOpen(false)}
-            title="Monthly History"
-          >
-            <MonthlyCalendar />
-          </Modal>
-        </div>
-      </div>
-    </HabitProvider>
-  );
-};
-
-export default HabitTrackerPage;
+export default function HabitTrackerPage() { return <HabitProvider><HabitsContent /></HabitProvider>; }
