@@ -1,0 +1,2 @@
+.mobile-wordmark{display:none}
+@media(max-width:760px){.mobile-wordmark{display:block;position:fixed;z-index:11;top:17px;left:50%;transform:translateX(-50%);color:var(--ink);font-family:'Berkshire Swash',cursive;font-size:23px;font-weight:400;letter-spacing:-.4px;line-height:35px;white-space:nowrap}.mobile-wordmark span{color:var(--green)}.app-sidebar .brand img{display:none}}
