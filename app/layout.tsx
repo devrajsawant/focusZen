@@ -1,5 +1,6 @@
 // app/layout.tsx
 import Sidebar from "@/components/Sidebar";
+import { ThemeProvider } from "@/components/ThemeProvider";
 import "./globals.css";
 import { ReactNode } from "react";
 
@@ -21,10 +22,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <link rel="icon" sizes="512x512" href="/FocusZenLogo2.png" />
       </head>
       <body>
-        <Sidebar />
-        <main>
-          {children}
-        </main>
+        <ThemeProvider>
+          <Sidebar />
+          <main>{children}</main>
+        </ThemeProvider>
       </body>
     </html>
   );
