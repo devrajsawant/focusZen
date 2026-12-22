@@ -45,7 +45,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     setTheme: (theme: ThemeName) => setPreferences((current) => ({ ...current, theme })),
   };
 
-  return <PreferencesContext.Provider value={value}><div className="theme-decor" aria-hidden="true"><span className="decor-moon" /><span className="decor-cloud decor-cloud-one" /><span className="decor-cloud decor-cloud-two" /><span className="decor-star decor-star-one" /><span className="decor-star decor-star-two" /><span className="decor-star decor-star-three" /><span className="decor-star decor-star-four" /><span className="decor-star decor-star-five" /></div>{children}</PreferencesContext.Provider>;
+  return <PreferencesContext.Provider value={value}><div className="theme-decor" aria-hidden="true"><span className="decor-moon" /><span className="decor-cloud decor-cloud-one" /><span className="decor-cloud decor-cloud-two" /><span className="decor-star decor-star-one" /><span className="decor-star decor-star-two" /><span className="decor-star decor-star-three" /><span className="decor-star decor-star-four" /><span className="decor-star decor-star-five" /><span className="decor-flower decor-flower-bottom-one" /><span className="decor-flower decor-flower-bottom-two" /><span className="decor-flower decor-flower-bottom-three" /></div>{children}</PreferencesContext.Provider>;
 }
 
 export function usePreferences() {
