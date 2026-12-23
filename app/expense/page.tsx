@@ -13,7 +13,7 @@ const dayKey = (date: Date) => `${date.getFullYear()}-${String(date.getMonth() +
 
 export default function ExpensePage() {
   const [expenses, setExpenses] = useState<Expense[]>([]); const [form, setForm] = useState(defaultForm()); const [editing, setEditing] = useState<Expense | null>(null); const [selectedDate, setSelectedDate] = useState(dayKey(new Date())); const [calendarDate, setCalendarDate] = useState(new Date()); const [drawerOpen, setDrawerOpen] = useState(false);
-  useEffect(() => { const saved = localStorage.getItem("expenses"); if (saved) setExpenses(JSON.parse(saved).map((item: Expense & { type?: string }) => ({ id: item.id, date: item.date, name: item.name, amount: Number(item.amount), kind: item.kind || "expense" }))); }, []);
+  useEffect(() => { const saved = localStorage.getItem("expenses"); if (saved) setExpenses(JSON.parse(saved).map((item: Expense & { type?: string }) => ({ id: item.id, date: item.date, name: item.name, amount: Number(item.amount), kind: item.kind || "expense" }))); if (new URLSearchParams(window.location.search).get("add") === "1") setDrawerOpen(true); }, []);
   useEffect(() => { localStorage.setItem("expenses", JSON.stringify(expenses)); }, [expenses]);
   const month = calendarDate.getMonth(); const year = calendarDate.getFullYear(); const daysInMonth = new Date(year, month + 1, 0).getDate(); const firstDay = new Date(year, month, 1).getDay(); const calendarDays = [...Array(firstDay).fill(null), ...Array.from({ length: daysInMonth }, (_, index) => index + 1)];
   const monthName = calendarDate.toLocaleDateString("en-US", { month: "long", year: "numeric" });
