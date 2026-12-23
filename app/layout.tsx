@@ -2,6 +2,7 @@
 import Sidebar from "@/components/Sidebar";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import "./globals.css";
+import { Analytics } from "@vercel/analytics/next";
 import { ReactNode } from "react";
 
 export const metadata = {
@@ -25,6 +26,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <ThemeProvider>
           <Sidebar />
           <main>{children}</main>
+          <Analytics />
         </ThemeProvider>
       </body>
     </html>
